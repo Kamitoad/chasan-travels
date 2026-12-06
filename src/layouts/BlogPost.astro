@@ -32,7 +32,12 @@ const en = language === 'en';
 const blogPath = en ? '/en/blog/' : '/blog/';
 ---
 
-<BaseLayout title={`${title} · ${SITE_TITLE}`} description={description} image={heroImage}>
+<BaseLayout
+	title={`${title} · ${SITE_TITLE}`}
+	description={description}
+	image={heroImage}
+	article={{ title, pubDate, updatedDate }}
+>
 	<main id="main-content">
 		<article>
 			<header class="post-header">

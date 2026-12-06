@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SITE_URL: ${{ vars.SITE_URL || 'https://example.com' }}
+  SITE_URL: ${{ vars.SITE_URL || 'https://chasantravels.de' }}
   LEGAL_NAME: ${{ github.event_name == 'pull_request' && 'Test Name' || secrets.LEGAL_NAME }}
   LEGAL_STREET: ${{ github.event_name == 'pull_request' && 'Teststraße 1' || secrets.LEGAL_STREET }}
   LEGAL_POSTAL_CODE: ${{ github.event_name == 'pull_request' && '12345' || secrets.LEGAL_POSTAL_CODE }}

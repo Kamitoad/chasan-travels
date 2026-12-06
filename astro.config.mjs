@@ -3,8 +3,20 @@
 import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import { SITE_URL } from './src/consts';
 
-const site = process.env.SITE_URL ?? 'http://localhost:4321';
+const siteURL = new URL(process.env.SITE_URL ?? SITE_URL);
+if (
+	!['https:', 'http:'].includes(siteURL.protocol) ||
+	siteURL.username ||
+	siteURL.password ||
+	siteURL.pathname !== '/' ||
+	siteURL.search ||
+	siteURL.hash
+) {
+	throw new Error('SITE_URL muss eine absolute HTTP(S) Root-Domain ohne Zugangsdaten sein.');
+}
+const site = siteURL.href;
 
 // https://astro.build/config
 export default defineConfig({

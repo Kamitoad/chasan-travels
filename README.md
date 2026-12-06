@@ -77,14 +77,21 @@ Der Befehl prüft nacheinander die Formatierung, die Astro Typen und den Produkt
 
 ## Konfiguration
 
-Titel, Beschreibung und das aktuelle Kapitel stehen in `src/consts.ts`. Für eine öffentliche
-Veröffentlichung muss `SITE_URL` auf die endgültige HTTPS Adresse gesetzt werden. Ohne diese Variable
-verwendet der lokale Build `http://localhost:4321`.
+Marke, alternative Namen, Autor, Beschreibungen und das aktuelle Kapitel stehen in `src/consts.ts`.
+Als öffentliche Basisadresse ist `https://chasantravels.de` hinterlegt. `SITE_URL` kann diese
+Adresse überschreiben und muss eine absolute HTTP(S) Root-Domain ohne Pfad, Query oder Fragment sein.
+Die lokale Vorschau bleibt unter localhost erreichbar, verwendet standardmäßig aber öffentliche
+Canonical-URLs. Für eine Veröffentlichung muss `SITE_URL` auf die endgültige HTTPS Adresse zeigen.
 
 Deutsch bleibt unter den bisherigen Adressen verfügbar; die englische Version liegt unter `/en/`.
 Der Sprachwechsel führt bei übersetzten Seiten zur entsprechenden Fassung. Beiträge liegen weiterhin
 in der `blog` Content Collection. Übersetzungen, Entwürfe und die getrennten RSS-Feeds sind in
 [`docs/content-guide.md`](docs/content-guide.md) beschrieben.
+
+Strukturierte Daten, Sprachverweise und die Prüfung der erzeugten HTML-Dateien sind in
+[`docs/seo.md`](docs/seo.md) dokumentiert. Nach einem Produktionsbuild prüft
+`node scripts/verify-seo.mjs` die Metadaten gegen `https://chasantravels.de`.
+Bei einem bewusst abweichenden Build-Ziel wird die Basisadresse als Argument übergeben.
 
 Impressum und Datenschutzerklärung beziehen die veröffentlichungspflichtigen Kontaktdaten beim Build
 aus Umgebungsvariablen. Für die lokale Entwicklung wird `.env.example` nach `.env` kopiert und mit den

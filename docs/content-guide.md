@@ -30,6 +30,9 @@ Rechte und Privatsphäre für die jeweilige Sprache geprüft wurden. Nur veröff
 Beiträge erscheinen im deutschen RSS-Feed; englische Beiträge erscheinen im Feed unter
 `/en/rss.xml`. Für jeden übersetzten Beitrag sollte die gleichnamige deutsche Fassung existieren,
 damit der Sprachwechsel zur entsprechenden Geschichte führt.
+Der Sprachwechsel und die hreflang-Verweise werden für Beiträge automatisch aus den vorhandenen
+Sprachfassungen ermittelt. Ein zusätzlicher Pfadlisteneintrag ist nicht nötig. Im Produktionsbuild
+werden dabei nur veröffentlichte Fassungen berücksichtigt.
 
 ## Felder
 
@@ -48,6 +51,10 @@ damit der Sprachwechsel zur entsprechenden Geschichte führt.
 - `heroImageCaption`: optionale, kurze Bildunterschrift
 - `heroImageCredit`: optionaler sichtbarer Bildnachweis
 - `heroImageCreditUrl`: optionale URL zur Quelle oder Lizenz. Das Feld erfordert `heroImageCredit`.
+
+Titel, Beschreibung, Sprache, Veröffentlichungsdatum und vorhandenes Titelbild werden automatisch
+in die BlogPosting-Metadaten übernommen. `updatedDate` wird zusätzlich als `dateModified` ausgegeben.
+Das Feld nur setzen, wenn der Beitrag tatsächlich überarbeitet wurde.
 
 ### Feste Beitragsnummern
 

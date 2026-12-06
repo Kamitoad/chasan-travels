@@ -1,8 +1,10 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
 import '../styles/global.css';
-import { SITE_TITLE } from '../consts';
+import { SITE_ALTERNATE_NAMES, SITE_AUTHOR, SITE_TITLE, SITE_URL } from '../consts';
+import { serializeJsonLd } from '../lib/seo';
 
 interface Props {
 	title: string;
@@ -10,11 +12,55 @@ interface Props {
 	image?: ImageMetadata;
 	language?: 'de' | 'en';
 	alternatePath?: string;
+	article?: Pick<CollectionEntry<'blog'>['data'], 'title' | 'pubDate' | 'updatedDate'>;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
-const { title, description, image, language = 'de', alternatePath } = Astro.props;
+const baseURL = Astro.site ?? new URL(SITE_URL);
+const canonicalURL = new URL(Astro.url.pathname, baseURL);
+const { title, description, image, language = 'de', alternatePath, article } = Astro.props;
 const feedPath = language === 'en' ? 'en/rss.xml' : 'rss.xml';
+const otherLanguage = language === 'en' ? 'de' : 'en';
+const locales = { de: 'de_DE', en: 'en_CA' };
+const socialImage = image
+	? await getImage({ src: image, width: Math.min(1200, image.width), format: 'webp' })
+	: undefined;
+const imageURL = socialImage ? new URL(socialImage.src, baseURL).href : undefined;
+const websiteId = new URL('/#website', baseURL).href;
+const authorId = new URL('/#author', baseURL).href;
+const person = {
+	'@type': 'Person',
+	'@id': authorId,
+	name: SITE_AUTHOR,
+	url: new URL('/about/', baseURL).href,
+};
+const website = {
+	'@type': 'WebSite',
+	'@id': websiteId,
+	name: SITE_TITLE,
+	alternateName: SITE_ALTERNATE_NAMES,
+	url: new URL('/', baseURL).href,
+	publisher: { '@id': authorId },
+	inLanguage: ['de', 'en'],
+};
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
+const graph: Record<string, unknown>[] = [person];
+if (isHome) graph.push(website);
+if (article) {
+	graph.push({
+		'@type': 'BlogPosting',
+		'@id': `${canonicalURL.href}#article`,
+		headline: article.title,
+		description,
+		author: { '@id': authorId },
+		publisher: { '@id': authorId },
+		datePublished: article.pubDate.toISOString(),
+		...(article.updatedDate && { dateModified: article.updatedDate.toISOString() }),
+		...(imageURL && { image: imageURL }),
+		inLanguage: language,
+		mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalURL.href },
+		isPartOf: { '@id': websiteId },
+	});
+}
 ---
 
 <meta charset="utf-8" />
@@ -29,30 +75,35 @@ const feedPath = language === 'en' ? 'en/rss.xml' : 'rss.xml';
 	rel="alternate"
 	type="application/rss+xml"
 	title={SITE_TITLE}
-	href={new URL(feedPath, Astro.site ?? Astro.url.origin)}
+	href={new URL(feedPath, baseURL)}
 />
 <meta name="generator" content={Astro.generator} />
 
 <Font cssVariable="--font-atkinson" preload />
 
 <link rel="canonical" href={canonicalURL} />
+<link rel="alternate" hreflang={language} href={canonicalURL} />
 {
 	alternatePath && (
-		<link
-			rel="alternate"
-			hreflang={language === 'en' ? 'de' : 'en'}
-			href={new URL(alternatePath, Astro.site ?? Astro.url.origin)}
-		/>
+		<link rel="alternate" hreflang={otherLanguage} href={new URL(alternatePath, baseURL)} />
 	)
 }
 
 <title>{title}</title>
 <meta name="description" content={description} />
 
-<meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:site_name" content={SITE_TITLE} />
+<meta property="og:locale" content={locales[language]} />
+{alternatePath && <meta property="og:locale:alternate" content={locales[otherLanguage]} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-{image && <meta property="og:image" content={new URL(image.src, Astro.site ?? Astro.url.origin)} />}
+{imageURL && <meta property="og:image" content={imageURL} />}
 
 <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+<script
+	is:inline
+	type="application/ld+json"
+	set:html={serializeJsonLd({ '@context': 'https://schema.org', '@graph': graph })}
+/>

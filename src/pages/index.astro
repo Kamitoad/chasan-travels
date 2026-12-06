@@ -2,7 +2,13 @@
 import { Image } from 'astro:assets';
 import calgaryAirport from '../assets/photos/calgary-airport.jpg';
 import PostPreview from '../components/PostPreview.astro';
-import { CURRENT_CHAPTER, SITE_DESCRIPTION, SITE_DESCRIPTION_EN, SITE_TITLE } from '../consts';
+import {
+	CURRENT_CHAPTER,
+	HOME_TITLE,
+	HOME_TITLE_EN,
+	SITE_DESCRIPTION,
+	SITE_DESCRIPTION_EN,
+} from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatEntryNumber, getVisiblePosts, postUrl, type Language } from '../lib/posts';
 
@@ -18,7 +24,7 @@ const latestPost = posts[0];
 ---
 
 <BaseLayout
-	title={SITE_TITLE}
+	title={en ? HOME_TITLE_EN : HOME_TITLE}
 	description={en ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION}
 	image={calgaryAirport}
 >
@@ -72,8 +78,8 @@ const latestPost = posts[0];
 					<p>
 						{
 							en
-								? 'Westward is the first chapter of this travel blog. Here I collect personal observations, photos and stories from Vancouver. Other journeys may follow as the story grows.'
-								: 'Westwärts ist das erste Kapitel dieses Reiseblogs. Hier sammle ich persönliche Beobachtungen, Bilder und Geschichten aus Vancouver. Weitere Reisen können später dazukommen, ohne dass die Seite neu gedacht werden muss.'
+								? 'Welcome to Chasan Travels, my personal travel blog. I’m Chasan Moustafa, and here I share observations, photos and stories from my travels. Westward, a semester in Vancouver, is the first chapter. Other journeys may follow as the story grows.'
+								: 'Willkommen bei Chasan Travels, meinem persönlichen Reiseblog. Ich bin Chasan Moustafa und teile hier Beobachtungen, Bilder und Geschichten von unterwegs. Westwärts, ein Semester in Vancouver, ist das erste Kapitel. Weitere Reisen können später dazukommen.'
 						}
 					</p>
 				</div>
