@@ -14,6 +14,7 @@ const translatedPaths = new Set([
 	'/blog/mein-baden-powell-trail/',
 	'/blog/mein-truth-and-reconciliation-day/',
 	'/blog/mein-whytecliff-trip/',
+	'/blog/mein-granville-island-public-market/',
 ]);
 
 export function languageFromPath(pathname: string): Language {
