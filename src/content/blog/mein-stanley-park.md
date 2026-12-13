@@ -9,8 +9,8 @@ tags:
   - Stanley Park
   - Spaziergang
 draft: false
-heroImage: '../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 21.52.05 (1).jpeg'
-heroImageAlt: 'Sonnenlicht fällt zwischen dunklen Baumstämmen auf eine grüne Wiese'
+heroImage: '../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 17.40.47 (1).jpeg'
+heroImageAlt: 'Sonnenlicht scheint durch Herbstlaub auf eine Wiese im Stanley Park'
 heroImageCaption: 'Nach dem Regen kam im Stanley Park die Sonne raus.'
 heroImageCredit: 'Eigenes Foto'
 ---
