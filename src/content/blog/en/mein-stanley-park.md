@@ -10,7 +10,7 @@ tags:
   - Stanley Park
   - Walking
 draft: false
-heroImage: '../../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 21.51.49.jpeg'
+heroImage: '../../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 21.52.05 (1).jpeg'
 heroImageAlt: 'Sunlight falls between dark tree trunks onto a green lawn'
 heroImageCaption: 'The sun came out in Stanley Park after the rain.'
 heroImageCredit: 'My own photo'
@@ -30,9 +30,9 @@ _This is where my walk through Stanley Park began. My own photo._
 
 Along the way, I stopped by a cute little house surrounded by colourful autumn trees. I also paused at the fountain in front of the Vancouver Aquarium. Nearby, the sun was shining right between two tree trunks.
 
-![The sun shines between the two tips of a tree trunk onto a lawn](<../../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 21.51.49.jpeg>)
+![The sun shines between the two tips of a tree trunk onto a lawn](<../../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 21.52.05 (1).jpeg>)
 
-_The sun between the two tips of the trunk. My own photo._
+_The sun shines through the fork in the trunk. My own photo._
 
 ![A small house behind a lawn and a winding path, surrounded by colourful autumn trees](<../../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 21.52.06 (2).jpeg>)
 
