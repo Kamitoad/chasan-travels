@@ -10,7 +10,7 @@ tags:
   - Stanley Park
   - Walking
 draft: false
-heroImage: '../../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 17.40.47 (1).jpeg'
+heroImage: '../../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 17.40.47 (2).jpeg'
 heroImageAlt: 'Sunlight shines through autumn leaves over a lawn in Stanley Park'
 heroImageCaption: 'The sun came out in Stanley Park after the rain.'
 heroImageCredit: 'My own photo'
