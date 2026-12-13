@@ -29,6 +29,10 @@ _Hier fing mein Spaziergang durch den Stanley Park an. Eigenes Foto._
 
 Unterwegs blieb ich bei einem schnuckeligen kleinen Häuschen stehen, das von bunten Herbstbäumen umgeben war. Beim Brunnen vor dem Vancouver Aquarium machte ich noch mal kurz Halt. In der Nähe schien die Sonne genau zwischen zwei Baumstämmen hindurch.
 
+![Die Sonne scheint zwischen den beiden Spitzen eines Baumstamms hindurch auf eine Wiese](<../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 21.51.49.jpeg>)
+
+_Die Sonne zwischen den beiden Stammspitzen. Eigenes Foto._
+
 ![Ein Fachwerkhäuschen hinter einer Wiese und einem geschwungenen Weg mit bunten Herbstbäumen](<../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 21.52.06 (2).jpeg>)
 
 _Das kleine Häuschen zwischen den Herbstbäumen. Eigenes Foto._

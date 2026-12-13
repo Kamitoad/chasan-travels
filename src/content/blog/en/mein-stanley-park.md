@@ -30,6 +30,10 @@ _This is where my walk through Stanley Park began. My own photo._
 
 Along the way, I stopped by a cute little house surrounded by colourful autumn trees. I also paused at the fountain in front of the Vancouver Aquarium. Nearby, the sun was shining right between two tree trunks.
 
+![The sun shines between the two tips of a tree trunk onto a lawn](<../../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 21.51.49.jpeg>)
+
+_The sun between the two tips of the trunk. My own photo._
+
 ![A small house behind a lawn and a winding path, surrounded by colourful autumn trees](<../../../assets/photos/mein-stanley-park/WhatsApp Image 2026-12-12 at 21.52.06 (2).jpeg>)
 
 _The little house among the autumn trees. My own photo._
